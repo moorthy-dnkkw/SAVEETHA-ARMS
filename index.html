@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMATS Engineering - Intelligent Allocation & Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login View -->
+    <div id="login-view" class="view active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="logo-area">
+                    <h2><span class="logo-icon"><i class="fa-solid fa-cube"></i></span> SIMATS</h2>
+                    <p>ENGINEERING</p>
+                </div>
+                <h3>Sign In</h3>
+                <h4 class="sub-brand">INTELLIGENT ALLOCATION SYSTEM</h4>
+                
+                <div class="role-selector">
+                    <button class="role-btn active" id="btn-mentee-role">Mentee Login</button>
+                    <button class="role-btn" id="btn-mentor-role">Mentor Login</button>
+                    <button class="role-btn" id="btn-admin-role">Admin Login</button>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username (Reg No)" value="192421350">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" value="password">
+                </div>
+                
+                <button id="login-btn" class="btn-primary">LOGIN</button>
+            </div>
+            <div class="footer-text">
+                2026 © Viana soft private limited | <a href="#">Disclaimer</a> | <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><span class="logo-icon"><i class="fa-solid fa-cube"></i></span> SIMATS</h2>
+                <p>ENGINEERING</p>
+            </div>
+            <ul class="nav-links" id="sidebar-nav">
+                <!-- Shared Home -->
+                <li class="active" data-target="page-home"><a href="#"><i class="fa-solid fa-home"></i> Home</a></li>
+                
+                <!-- Mentee Only Pages -->
+                <li data-target="page-feedback" class="mentee-only"><a href="#"><i class="fa-solid fa-pen"></i> My Course Feedback</a></li>
+                <li data-target="page-enrollment" class="mentee-only"><a href="#"><i class="fa-solid fa-lightbulb"></i> Enrollment <span class="badge red">new</span></a></li>
+                <li data-target="page-financial" class="mentee-only"><a href="#"><i class="fa-solid fa-credit-card"></i> Financial Record</a></li>
+                <li data-target="page-offer" class="mentee-only"><a href="#"><i class="fa-solid fa-star"></i> Offer</a></li>
+
+                <!-- Mentor Only Pages -->
+                <li data-target="page-my-mentees" class="mentor-only" style="display:none;"><a href="#"><i class="fa-solid fa-users"></i> My Mentees</a></li>
+
+                <!-- Shared Student/Mentor Pages -->
+                <li data-target="page-my-course" class="student-mentor-only"><a href="#"><i class="fa-solid fa-graduation-cap"></i> My Course / Project</a></li>
+                <li data-target="page-attendance" class="student-mentor-only"><a href="#"><i class="fa-solid fa-calendar-days"></i> Attendance</a></li>
+                <li data-target="page-assignment" class="student-mentor-only"><a href="#"><i class="fa-solid fa-file-pen"></i> Assignment</a></li>
+                <li data-target="page-examination" class="student-mentor-only"><a href="#"><i class="fa-solid fa-clipboard-check"></i> Examination</a></li>
+                <li data-target="page-disciplinary" class="student-mentor-only"><a href="#"><i class="fa-solid fa-comments"></i> Disciplinary</a></li>
+                
+                <!-- Admin Only Pages -->
+                <li data-target="page-admin-students" class="admin-only" style="display:none;"><a href="#"><i class="fa-solid fa-user-graduate"></i> Manage Students</a></li>
+                <li data-target="page-admin-mentors" class="admin-only" style="display:none;"><a href="#"><i class="fa-solid fa-chalkboard-teacher"></i> Manage Mentors</a></li>
+                <li data-target="page-admin-matching" class="admin-only" style="display:none;"><a href="#"><i class="fa-solid fa-sliders"></i> Run Allocation</a></li>
+
+                <!-- Universal Pages -->
+                <li data-target="page-infra"><a href="#"><i class="fa-solid fa-building"></i> Raise Infra Issue</a></li>
+                <li data-target="page-profile"><a href="#"><i class="fa-solid fa-user"></i> My Profile</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <span id="topbar-role-badge" class="badge orange" style="margin-left: 15px; font-size: 12px; padding: 4px 8px;">Mentee View</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot" id="badge-bell">0</span></div>
+                    <div class="icon-btn"><i class="fa-solid fa-envelope"></i><span class="badge-dot" id="badge-mail">0</span></div>
+                    <div class="icon-btn"><i class="fa-solid fa-calendar"></i><span class="badge-dot" id="badge-calendar">0</span></div>
+                    <div class="user-profile">
+                        <div class="avatar"><img id="profile-img" src="https://i.pravatar.cc/150?u=vimal" alt="User" style="width:100%; border-radius:50%"></div>
+                        <span id="profile-name">VIMAL R</span>
+                    </div>
+                    <button id="logout-btn"><i class="fa-solid fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+
+            <!-- Page Content Container -->
+            <div class="content">
+                
+                <!-- HOME DASHBOARD PAGE -->
+                <div id="page-home" class="page-content active">
+                    <h1 class="page-title">Home Dashboard</h1>
+                    
+                    <!-- Mentee Home View -->
+                    <div id="mentee-home-content" class="role-home-view">
+                        <div class="widgets-grid">
+                            <div class="widget-card bg-blue">
+                                <div class="widget-icon"><i class="fa-solid fa-award"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="m-home-gpa">92 / 100</h3>
+                                    <p class="widget-label">Record Score</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-green">
+                                <div class="widget-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="m-home-att">62.6%</h3>
+                                    <p class="widget-label">Average Attendance</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-orange">
+                                <div class="widget-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="m-home-dues">₹1,50,000</h3>
+                                    <p class="widget-label">Pending Dues</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-purple">
+                                <div class="widget-icon"><i class="fa-solid fa-briefcase"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="m-home-offers">1 Offer</h3>
+                                    <p class="widget-label">Active Placements</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="panel panel-teal mt-4">
+                            <div class="panel-header">
+                                <i class="fa-solid fa-circle-nodes"></i> MY STABLE MATCHING MENTOR
+                            </div>
+                            <div class="panel-body">
+                                <div id="student-alloc-card" class="alloc-card-container">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mentor Home View -->
+                    <div id="mentor-home-content" class="role-home-view" style="display:none;">
+                        <div class="widgets-grid">
+                            <div class="widget-card bg-blue">
+                                <div class="widget-icon"><i class="fa-solid fa-star"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value">9.8</h3>
+                                    <p class="widget-label">Faculty Rating</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-green">
+                                <div class="widget-icon"><i class="fa-solid fa-users"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="men-home-count">0 Mentees</h3>
+                                    <p class="widget-label">Assigned Students</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-purple">
+                                <div class="widget-icon"><i class="fa-solid fa-folder-open"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value">3 Active</h3>
+                                    <p class="widget-label">Inprogress Projects</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-teal mt-4">
+                            <div class="panel-header">
+                                <i class="fa-solid fa-users-viewfinder"></i> ASSIGNED MENTEES STATUS
+                            </div>
+                            <div class="panel-body no-padding">
+                                <table class="data-table" id="mentor-home-mentees-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S No.</th>
+                                            <th>Reg No.</th>
+                                            <th>Mentee Name</th>
+                                            <th>Program</th>
+                                            <th>Attendance</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Home View -->
+                    <div id="admin-home-content" class="role-home-view" style="display:none;">
+                        <div class="widgets-grid">
+                            <div class="widget-card bg-blue">
+                                <div class="widget-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="adm-home-stud">0</h3>
+                                    <p class="widget-label">Total Students</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-green">
+                                <div class="widget-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="adm-home-ment">0</h3>
+                                    <p class="widget-label">Total Staff / Mentors</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-orange">
+                                <div class="widget-icon"><i class="fa-solid fa-check-double"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="adm-home-alloc">0</h3>
+                                    <p class="widget-label">Mentees Allocated</p>
+                                </div>
+                            </div>
+                            <div class="widget-card bg-purple">
+                                <div class="widget-icon"><i class="fa-solid fa-gears"></i></div>
+                                <div class="widget-info">
+                                    <h3 class="widget-value" id="adm-home-status">Not Run</h3>
+                                    <p class="widget-label">Allocation Status</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-blue mt-4">
+                            <div class="panel-header">
+                                <i class="fa-solid fa-table-cells"></i> SYSTEM ALLOCATIONS SUMMARY
+                            </div>
+                            <div class="panel-body no-padding">
+                                <table class="data-table" id="admin-home-global-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SNo</th>
+                                            <th>Mentee Name</th>
+                                            <th>Assigned Mentor</th>
+                                            <th>Matching Rank</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamic global rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MY COURSE PAGE -->
+                <div id="page-my-course" class="page-content">
+                    <h1 class="page-title">My Course</h1>
+                    
+                    <div class="panel panel-teal">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-users"></i> INTELLIGENT MENTOR-MENTEE ALLOCATION (DAA PROJECT)
+                        </div>
+                        <div class="panel-body">
+                            <p>This module implements the <strong>Stable Matching Algorithm (Gale-Shapley)</strong> to optimally allocate mentees to mentors based on mutual preferences.</p>
+                            
+                            <div class="allocation-grid">
+                                <div class="data-box">
+                                    <h4>Mentee Preferences</h4>
+                                    <pre id="mentee-prefs"></pre>
+                                </div>
+                                <div class="data-box">
+                                    <h4>Mentor Preferences</h4>
+                                    <pre id="mentor-prefs"></pre>
+                                </div>
+                            </div>
+
+                            <div class="action-bar">
+                                <button id="run-algo-btn" class="btn-success"><i class="fa-solid fa-play"></i> Run Allocation Algorithm</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-blue" id="results-panel" style="display: none;">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-check-circle"></i> ALLOCATION RESULTS
+                        </div>
+                        <div class="panel-body">
+                            <div class="log-box" id="algo-log"></div>
+                            <table class="data-table mt-4" id="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sno</th>
+                                        <th>Mentee Name</th>
+                                        <th>Assigned Mentor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-red mt-4" id="inprogress-courses-panel">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-book"></i> INPROGRESS COURSES
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course Code</th>
+                                        <th>Course Name</th>
+                                        <th>Status</th>
+                                        <th>Faculty Name</th>
+                                        <th>Enroll On</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CSA0645</td>
+                                        <td>Design and Analysis of Algorithms for Networking</td>
+                                        <td><span class="label label-blue">InProgress</span></td>
+                                        <td>Dr.Samson Ebenezar U</td>
+                                        <td>30/05/2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MMA1360</td>
+                                        <td>Mentor Mentee Meeting</td>
+                                        <td><span class="label label-blue">InProgress</span></td>
+                                        <td>S.LOGANAYAGI</td>
+                                        <td>07/02/2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SPIC2A10</td>
+                                        <td>Project 2 for Industrial Applications</td>
+                                        <td><span class="label label-blue">InProgress</span></td>
+                                        <td>Anbalagan E</td>
+                                        <td>23/02/2026</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MY MENTEES PAGE -->
+                <div id="page-my-mentees" class="page-content">
+                    <h1 class="page-title">My Mentees</h1>
+                    
+                    <div class="panel panel-teal">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-users"></i> ASSIGNED MENTEES (STABLE MATCHING)
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="mentor-mentees-table">
+                                <thead>
+                                    <tr>
+                                        <th>S No.</th>
+                                        <th>Reg No.</th>
+                                        <th>Mentee Name</th>
+                                        <th>Program</th>
+                                        <th>Attendance %</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MY COURSE FEEDBACK PAGE -->
+                <div id="page-feedback" class="page-content">
+                    <h1 class="page-title">My Course Feedback</h1>
+                    <div class="panel panel-blue">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-pen-to-square"></i> COURSE FEEDBACK FORM
+                        </div>
+                        <div class="panel-body">
+                            <form id="feedback-form">
+                                <div class="form-group">
+                                    <label for="feedback-course">Select Course</label>
+                                    <select id="feedback-course" class="form-control" required>
+                                        <option value="CSA0645">CSA0645 - Design and Analysis of Algorithms for Networking</option>
+                                        <option value="MMA1360">MMA1360 - Mentor Mentee Meeting</option>
+                                        <option value="SPIC2A10">SPIC2A10 - Project 2 for Industrial Applications</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Teaching Quality Rating (1 - 5)</label>
+                                        <input type="range" min="1" max="5" value="4" class="slider-control" id="fb-rating-teach">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Course Syllabus Coverage (1 - 5)</label>
+                                        <input type="range" min="1" max="5" value="5" class="slider-control" id="fb-rating-coverage">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="feedback-comments">Overall Review / Suggestion</label>
+                                    <textarea id="feedback-comments" class="form-control" rows="4" required placeholder="Type your constructive comments here..."></textarea>
+                                </div>
+                                <button type="submit" class="btn-success"><i class="fa-solid fa-paper-plane"></i> Submit Feedback</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-teal mt-4">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-list-check"></i> SUBMITTED FEEDBACK LOGS
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="feedback-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Teaching</th>
+                                        <th>Syllabus</th>
+                                        <th>Comments</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>MMA1360</td>
+                                        <td>5 / 5</td>
+                                        <td>5 / 5</td>
+                                        <td>Mentor meetings are conducted very efficiently.</td>
+                                        <td>12/04/2026</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ELECTIVE ENROLLMENT PAGE -->
+                <div id="page-enrollment" class="page-content">
+                    <h1 class="page-title">Elective Registration</h1>
+                    <div class="panel panel-teal">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-cubes-stacked"></i> OPEN ELECTIVE OFFERINGS (ACADEMIC YEAR 2026)
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="enrollment-list-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course Code</th>
+                                        <th>Course Name</th>
+                                        <th>Department</th>
+                                        <th>Seats Available</th>
+                                        <th>Faculty Instructor</th>
+                                        <th>Enroll Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CSE0830</td>
+                                        <td><strong>Cloud Native Architecture</strong></td>
+                                        <td>CSE</td>
+                                        <td><span class="seat-badge" id="seat-CSE0830">12 / 60</span></td>
+                                        <td>Dr. Sam Harrison</td>
+                                        <td><button class="btn-print enroll-toggle" data-code="CSE0830">Register</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>ITA1290</td>
+                                        <td><strong>Advanced Machine Learning Systems</strong></td>
+                                        <td>IT</td>
+                                        <td><span class="seat-badge" id="seat-ITA1290">5 / 45</span></td>
+                                        <td>S.LOGANAYAGI</td>
+                                        <td><button class="btn-print enroll-toggle" data-code="ITA1290">Register</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CSE1520</td>
+                                        <td><strong>Blockchain & Cryptography</strong></td>
+                                        <td>CSE</td>
+                                        <td><span class="seat-badge" id="seat-CSE1520">28 / 50</span></td>
+                                        <td>Anbalagan E</td>
+                                        <td><button class="btn-print enroll-toggle" data-code="CSE1520">Register</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINANCIAL RECORD PAGE -->
+                <div id="page-financial" class="page-content">
+                    <h1 class="page-title">Financial Record</h1>
+                    
+                    <div class="panel panel-red">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-clock"></i> DUE LIST
+                        </div>
+                        <div class="panel-body no-padding text-center" style="padding-bottom: 20px;">
+                            <table class="data-table" id="financial-due-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fee Type</th>
+                                        <th>Amount (₹)</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic dues -->
+                                </tbody>
+                            </table>
+                            <div style="margin-top: 15px;">
+                                <span class="badge red" id="total-dues-badge" style="font-size: 14px; padding: 5px 15px;">Total Amount: ₹0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-teal mt-4">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-money-bill"></i> PAYMENT HISTORY
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="financial-payment-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fee Type</th>
+                                        <th>Amount (₹)</th>
+                                        <th>Mode of Payment</th>
+                                        <th>Reference</th>
+                                        <th>Dated On</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic history -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DISCIPLINARY PAGE -->
+                <div id="page-disciplinary" class="page-content">
+                    <h1 class="page-title">Disciplinary Record</h1>
+                    <div class="panel panel-green">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-shield-halved"></i> ACADEMIC STANDING STATUS
+                        </div>
+                        <div class="panel-body text-center" style="padding: 30px 15px;">
+                            <div style="font-size: 60px; color: #2ecc71; margin-bottom: 15px;">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h3 style="color: #2c3e50; font-weight: 500;">GOOD ACADEMIC STANDING</h3>
+                            <p style="color: #7f8c8d; max-width: 500px; margin: 10px auto 0;">No active infractions, warnings, or misconduct tickets recorded. Student satisfies all institution ethics guidelines.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OFFER PAGE -->
+                <div id="page-offer" class="page-content">
+                    <h1 class="page-title">Placement Offers</h1>
+                    <div class="panel panel-blue">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-award"></i> REGISTERED CAMPUS PLACEMENT OFFERS
+                        </div>
+                        <div class="panel-body">
+                            <div class="offers-grid" id="offers-list-container">
+                                <!-- Dynamic offer cards -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RAISE INFRA ISSUE PAGE -->
+                <div id="page-infra" class="page-content">
+                    <h1 class="page-title">Raise Infrastructure Issue</h1>
+                    <div class="panel panel-red">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-triangle-exclamation"></i> SUBMIT NEW TICKET
+                        </div>
+                        <div class="panel-body">
+                            <form id="infra-issue-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="infra-category">Category</label>
+                                        <select id="infra-category" class="form-control" required>
+                                            <option value="Classroom AC">Classroom AC / Cooling</option>
+                                            <option value="Lab Hardware">Lab Hardware / Computer</option>
+                                            <option value="Wi-Fi / Internet">Wi-Fi / Internet Connectivity</option>
+                                            <option value="Projector / AV">Projector / Audio-Visual</option>
+                                            <option value="Restroom hygiene">Restroom Hygiene</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="infra-room">Location (Block & Room No)</label>
+                                        <input type="text" id="infra-room" class="form-control" placeholder="e.g. Block B, Room 302" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="infra-desc">Describe the Issue</label>
+                                    <textarea id="infra-desc" class="form-control" rows="3" placeholder="Explain the problem in detail..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn-success"><i class="fa-solid fa-circle-exclamation"></i> Submit Ticket</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-teal mt-4">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-ticket"></i> TICKET RESOLUTION HISTORY
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="infra-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Category</th>
+                                        <th>Location</th>
+                                        <th>Details</th>
+                                        <th>Status</th>
+                                        <th>Raised On</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MY PROFILE PAGE -->
+                <div id="page-profile" class="page-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h1 class="page-title" style="margin-bottom: 0;">My Profile</h1>
+                        <button class="btn-outline">Edit Profile</button>
+                    </div>
+
+                    <div class="panel" style="border-top: 3px solid #d2d6de;">
+                        <div class="panel-body">
+                            <div class="profile-header">
+                                <div class="profile-details">
+                                    <div class="profile-row"><span class="label-text">Name</span> <strong id="prof-name">VIMAL R</strong></div>
+                                    <div class="profile-row"><span class="label-text">Date of Birth</span> <strong id="prof-dob">24/03/2007</strong></div>
+                                    <div class="profile-row"><span class="label-text">Email</span> <strong id="prof-email">vimal.r@simats.edu</strong></div>
+                                </div>
+                                <div class="profile-details">
+                                    <div class="profile-row"><span class="label-text" id="prof-id-label">Reg No.</span> <strong id="prof-id-val">192421350</strong></div>
+                                    <div class="profile-row"><span class="label-text" id="prof-prog-label">Program</span> <strong id="prof-prog-val">INFORMATION TECHNOLOGY</strong></div>
+                                    <div class="profile-row"><span class="label-text">Mobile No.</span> <strong id="prof-mobile">9840183148</strong></div>
+                                </div>
+                                <div class="profile-photo">
+                                    <img id="prof-large-img" src="https://i.pravatar.cc/150?u=vimal" alt="User">
+                                </div>
+                                <div class="profile-score" id="prof-score-badge">
+                                    <div class="score-value">92</div>
+                                    <div class="score-label">GPA SCORE</div>
+                                </div>
+                            </div>
+
+                            <h4 style="text-align: center; margin: 30px 0 15px;" id="prof-overview-title">Student Record Overview</h4>
+                            <div class="record-overview">
+                                <div class="record-box">
+                                    <div><span>Awards</span> <span class="pull-right">2</span></div>
+                                    <hr>
+                                    <div><span>Conference Attended</span> <span class="pull-right">1</span></div>
+                                </div>
+                                <div class="record-box">
+                                    <div><span>Seminar (attended)</span> <span class="pull-right">4</span></div>
+                                    <hr>
+                                    <div><span>Research Projects</span> <span class="pull-right">1</span></div>
+                                </div>
+                                <div class="record-box">
+                                    <div><span>Publications</span> <span class="pull-right">0</span></div>
+                                    <hr>
+                                    <div><span>Sponsor Project NIRF</span> <span class="pull-right">0</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATTENDANCE PAGE -->
+                <div id="page-attendance" class="page-content">
+                    <h1 class="page-title">Attendance Report</h1>
+                    <div class="panel" style="border-top: 3px solid #d2d6de;">
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="attendance-report-table">
+                                <thead>
+                                    <tr>
+                                        <th>S No.</th>
+                                        <th>Course Code</th>
+                                        <th>Course Name</th>
+                                        <th>Class Attended</th>
+                                        <th>Attended Hours</th>
+                                        <th>Total Class</th>
+                                        <th>Total Hours</th>
+                                        <th>%</th>
+                                        <th>View Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXAMINATION PAGE -->
+                <div id="page-examination" class="page-content">
+                    <h1 class="page-title" style="font-weight: 300;">No Due Request & Hall Ticket</h1>
+                    <div class="panel text-center" style="padding: 50px 20px; border-top: 3px solid #d2d6de;">
+                        <p style="color: #27ae60; font-size: 16px; font-weight: bold; margin-bottom: 15px;"><i class="fa-solid fa-circle-check"></i> ALL DUES CLEARED FOR EXAMS</p>
+                        <p style="color: #e74c3c; font-size: 14px;">Please enable popup options in web browser to print the hall ticket</p>
+                        <p style="color: #e74c3c; font-size: 14px;">Use latest version browsers for downloading</p>
+                        <div style="margin-top: 25px;">
+                            <button class="btn-success" onclick="alert('Downloading Hall Ticket PDF...')"><i class="fa-solid fa-download"></i> Download Hall Ticket</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN: MANAGE STUDENTS PAGE -->
+                <div id="page-admin-students" class="page-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h1 class="page-title" style="margin-bottom: 0;">Manage Students</h1>
+                        <button id="add-student-btn" class="btn-success"><i class="fa-solid fa-plus"></i> Add Student</button>
+                    </div>
+                    
+                    <div class="panel panel-teal">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-graduation-cap"></i> REGISTERED STUDENT DIRECTORY
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="admin-students-table">
+                                <thead>
+                                    <tr>
+                                        <th>Reg No.</th>
+                                        <th>Student Name</th>
+                                        <th>Program</th>
+                                        <th>Email</th>
+                                        <th>Mentor Preferences</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic student rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN: MANAGE MENTORS PAGE -->
+                <div id="page-admin-mentors" class="page-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h1 class="page-title" style="margin-bottom: 0;">Manage Mentors</h1>
+                        <button id="add-mentor-btn" class="btn-success"><i class="fa-solid fa-plus"></i> Add Staff / Mentor</button>
+                    </div>
+
+                    <div class="panel panel-teal">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-chalkboard-user"></i> REGISTERED FACULTY DIRECTORY
+                        </div>
+                        <div class="panel-body no-padding">
+                            <table class="data-table" id="admin-mentors-table">
+                                <thead>
+                                    <tr>
+                                        <th>Faculty ID</th>
+                                        <th>Mentor Name</th>
+                                        <th>Department</th>
+                                        <th>Email</th>
+                                        <th>Mentee Preferences</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic mentor rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN: RUN ALLOCATION PAGE -->
+                <div id="page-admin-matching" class="page-content">
+                    <h1 class="page-title">Run Allocation Control Center</h1>
+                    <div class="panel panel-blue">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-gears"></i> STABLE MATCHING (GALE-SHAPLEY) CONTROLS
+                        </div>
+                        <div class="panel-body">
+                            <p>Execute the Gale-Shapley algorithm to pair students with mentors according to their preference rankings. Pairs are mentee-optimal.</p>
+                            
+                            <div class="matching-preference-preview-grid">
+                                <div class="data-box">
+                                    <h4>Live Mentee Preferences</h4>
+                                    <pre id="admin-mentee-prefs-view"></pre>
+                                </div>
+                                <div class="data-box">
+                                    <h4>Live Mentor Preferences</h4>
+                                    <pre id="admin-mentor-prefs-view"></pre>
+                                </div>
+                            </div>
+
+                            <div class="action-bar mt-4" style="text-align: left; display: flex; gap: 15px;">
+                                <button id="admin-run-algo-btn" class="btn-success"><i class="fa-solid fa-play"></i> Run Stable Matching</button>
+                                <button id="admin-reset-algo-btn" class="btn-outline" style="border-color: #dd4b39; color: #dd4b39;"><i class="fa-solid fa-rotate-left"></i> Reset Matchings</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-teal mt-4" id="admin-results-panel" style="display: none;">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-chart-line"></i> MATCHING EXECUTION LOG & PAIRINGS
+                        </div>
+                        <div class="panel-body">
+                            <div class="log-box" id="admin-algo-log"></div>
+                            <h4 class="mt-4" style="margin-bottom: 10px;">Generated Stable Pairings</h4>
+                            <table class="data-table" id="admin-results-table">
+                                <thead>
+                                    <tr>
+                                        <th>SNo</th>
+                                        <th>Mentee Name (Reg No)</th>
+                                        <th>Matched Mentor (ID)</th>
+                                        <th>Rank Match</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OTHER PAGES FALLBACK -->
+                <div id="page-default" class="page-content">
+                    <h1 class="page-title">Coming Soon</h1>
+                    <div class="panel">
+                        <div class="panel-body text-center">
+                            This section is under development.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="footer">
+                2026 © Saveetha Institute of Medical and Technical Sciences | Disclaimer | Privacy Policy
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals Section -->
+    <!-- Student Modal -->
+    <div id="student-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="student-modal-title">Add Student Record</h3>
+                <button class="modal-close-btn" id="close-student-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="student-form">
+                    <input type="hidden" id="student-edit-mode" value="false">
+                    <input type="hidden" id="student-old-reg" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-reg">Registration No.</label>
+                            <input type="text" id="student-reg" placeholder="e.g. 192421355" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-name">Student Full Name</label>
+                            <input type="text" id="student-name" placeholder="e.g. Alice Cooper" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-prog">Academic Program</label>
+                            <input type="text" id="student-prog" placeholder="e.g. COMPUTER SCIENCE" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-dob">Date of Birth</label>
+                            <input type="text" id="student-dob" placeholder="dd/mm/yyyy" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-mobile">Mobile Number</label>
+                            <input type="text" id="student-mobile" placeholder="10-digit number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-email">Email Address</label>
+                            <input type="email" id="student-email" placeholder="alice@simats.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-score">Academic GPA / Score</label>
+                        <input type="number" id="student-score" min="0" max="100" placeholder="e.g. 88" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-prefs-input">Mentor Preference List (separated by commas in rank order)</label>
+                        <input type="text" id="student-prefs-input" placeholder="Dr. Samson Ebenezar U, S.LOGANAYAGI, Anbalagan E" required>
+                        <small style="color: #7f8c8d; font-size: 11px;">Must match exactly the names of mentors registered in the system.</small>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-outline" id="cancel-student-btn">Cancel</button>
+                        <button type="submit" class="btn-success">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mentor Modal -->
+    <div id="mentor-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="mentor-modal-title">Add Staff / Mentor Record</h3>
+                <button class="modal-close-btn" id="close-mentor-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="mentor-form">
+                    <input type="hidden" id="mentor-edit-mode" value="false">
+                    <input type="hidden" id="mentor-old-id" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mentor-id">Faculty ID Code</label>
+                            <input type="text" id="mentor-id" placeholder="e.g. FAC009" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mentor-name">Faculty Member Name</label>
+                            <input type="text" id="mentor-name" placeholder="e.g. Dr. John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mentor-dept">Department</label>
+                            <input type="text" id="mentor-dept" placeholder="e.g. INFORMATION TECHNOLOGY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mentor-dob">Date of Birth</label>
+                            <input type="text" id="mentor-dob" placeholder="dd/mm/yyyy" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mentor-mobile">Mobile Number</label>
+                            <input type="text" id="mentor-mobile" placeholder="10-digit number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mentor-email">Email Address</label>
+                            <input type="email" id="mentor-email" placeholder="johndoe@simats.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mentor-rating">Faculty Rating Score</label>
+                        <input type="text" id="mentor-rating" placeholder="e.g. 9.7" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mentor-prefs-input">Mentee Preference List (separated by commas in rank order)</label>
+                        <input type="text" id="mentor-prefs-input" placeholder="Vimal R, Priya S, Rahul K" required>
+                        <small style="color: #7f8c8d; font-size: 11px;">Must match exactly the names of students registered in the system.</small>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-outline" id="cancel-mentor-btn">Cancel</button>
+                        <button type="submit" class="btn-success">Save Mentor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
